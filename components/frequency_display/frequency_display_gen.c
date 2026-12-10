@@ -67,7 +67,7 @@ static void frequency_display_hz_style_enabled_cb_4(lv_observer_t * observer, lv
  *   GLOBAL FUNCTIONS
  **********************/
 
-lv_obj_t * frequency_display_create(lv_obj_t * parent, int32_t frequency)
+lv_obj_t * frequency_display_create(lv_obj_t * parent, int32_t frequency, bool show_hz)
 {
     LV_TRACE_OBJ_CREATE("begin");
 
@@ -111,9 +111,6 @@ lv_obj_t * frequency_display_create(lv_obj_t * parent, int32_t frequency)
         lv_style_set_flex_main_place(&container_row, LV_FLEX_ALIGN_START);
         lv_style_set_flex_cross_place(&container_row, LV_FLEX_ALIGN_END);
         lv_style_set_pad_column(&container_row, 2);
-        lv_style_set_bg_opa(&container_row, (255 * 100 / 100));
-        lv_style_set_bg_color(&container_row, lv_color_hex(0x000000));
-        lv_style_set_text_color(&container_row, lv_color_hex(0x0dacf1));
         lv_style_set_text_align(&left_text, LV_TEXT_ALIGN_LEFT);
         lv_style_set_text_align(&right_text, LV_TEXT_ALIGN_RIGHT);
         lv_style_set_text_font(&large_text, roboto_mono_large);
@@ -190,6 +187,7 @@ lv_obj_t * frequency_display_create(lv_obj_t * parent, int32_t frequency)
 
         lv_obj_t * hz = lv_label_create(row_0);
         lv_obj_set_name(hz, "hz");
+        lv_obj_set_hidden(hz, !show_hz);
         lv_subject_add_observer_obj(inst->frequency, frequency_display_hz_text_binding_cb, hz, inst);
         lv_obj_add_style(hz, &medium_text, 0);
         frequency_display_medium_text_ref = &medium_text;

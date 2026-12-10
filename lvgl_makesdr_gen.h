@@ -193,6 +193,8 @@ extern lv_style_t style_text_accent;
 extern lv_style_t style_text_muted;
 extern lv_style_t style_scrollbar;
 extern lv_style_t menu_columns;
+extern lv_style_t style_frequency_opaque;
+extern lv_style_t style_frequency_transparent;
 
 /*----------------
  * Fonts
@@ -274,6 +276,7 @@ extern lv_subject_t * menu_settings_id;
 extern lv_subject_t * menu_band_id;
 extern lv_subject_t * menu_agc_id;
 extern lv_subject_t * menu_mode_id;
+extern lv_subject_t * menu_volume_id;
 extern lv_subject_t * subject_auto_close_menus;
 extern lv_subject_t * subject_band;
 extern lv_subject_t * subject_mode;
@@ -282,6 +285,8 @@ extern lv_subject_t * subject_rssi;
 extern lv_subject_t * subject_centre_frequency;
 extern lv_subject_t * subject_frequency;
 extern lv_subject_t * panadapter_clicked_index;
+extern lv_subject_t * subject_volume;
+extern lv_subject_t * subject_rx_iq_drive;
 extern lv_subject_t * subject_theme_dark;
 extern lv_subject_t * subject_brightness;
 extern lv_subject_t * subject_show_keyboard;
@@ -334,6 +339,7 @@ void lvgl_makesdr_init_gen(const char * asset_path);
 #include "components/layout/panel/panel_gen.h"
 #include "components/layout/row/row_gen.h"
 #include "components/led_rect/led_rect_gen.h"
+#include "components/levels/levels_gen.h"
 #include "components/list/list_item/list_item_gen.h"
 #include "components/list/list_section/list_section_gen.h"
 #include "components/list/list_separator/list_separator_gen.h"

@@ -42,6 +42,7 @@ void iq_radio_face_event_hook(lv_event_t * e);
 static void iq_radio_face_constructor(const lv_obj_class_t * class_p, lv_obj_t * obj);
 static void iq_radio_face_destructor(const lv_obj_class_t * class_p, lv_obj_t * obj);
 static void iq_radio_face_event(const lv_obj_class_t * class_p, lv_event_t * e);
+static void iq_radio_face_centre_frequency_frequency_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 
 /**********************
  *  STATIC VARIABLES
@@ -122,6 +123,17 @@ static void iq_radio_face_constructor(const lv_obj_class_t * class_p, lv_obj_t *
         lv_obj_set_style_grid_cell_row_pos(spectrum_display, 1, 0);
         widget->spectrum_display = spectrum_display;
 
+        lv_obj_t * centre_frequency = frequency_display_create(container_1, lv_subject_get_int(subject_centre_frequency), false);
+        lv_obj_set_name(centre_frequency, "centre_frequency");
+        lv_obj_set_style_grid_cell_column_pos(centre_frequency, 0, 0);
+        lv_obj_set_style_grid_cell_row_pos(centre_frequency, 1, 0);
+        lv_obj_set_style_grid_cell_x_align(centre_frequency, LV_GRID_ALIGN_CENTER, 0);
+        lv_obj_set_style_text_color(centre_frequency, lv_color_hex(0xff8700), 0);
+        frequency_display_set_size(centre_frequency, FREQUENCY_DISPLAY_SIZE_SMALL);
+        lv_subject_add_observer_obj(subject_centre_frequency, iq_radio_face_centre_frequency_frequency_binding_cb, centre_frequency, NULL);
+        widget->centre_frequency = centre_frequency;
+        lv_obj_add_style(centre_frequency, &style_frequency_transparent, 0);
+
         the_root = obj;
     }
     #endif
@@ -150,3 +162,9 @@ static void iq_radio_face_event(const lv_obj_class_t * class_p, lv_event_t * e)
     iq_radio_face_event_hook(e);
 }
 
+static void iq_radio_face_centre_frequency_frequency_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    frequency_display_set_frequency(obj, lv_subject_get_int(subject_centre_frequency));
+}

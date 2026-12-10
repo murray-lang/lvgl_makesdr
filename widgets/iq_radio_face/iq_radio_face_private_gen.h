@@ -37,6 +37,7 @@ typedef struct {
     lv_obj_t * container_1;
     lv_obj_t * top_bar_0;
     lv_obj_t * spectrum_display;
+    lv_obj_t * centre_frequency;
     IQ_RADIO_FACE_USER_DATA
 } iq_radio_face_t;
 

@@ -43,7 +43,6 @@ static void top_bar_constructor(const lv_obj_class_t * class_p, lv_obj_t * obj);
 static void top_bar_destructor(const lv_obj_class_t * class_p, lv_obj_t * obj);
 static void top_bar_event(const lv_obj_class_t * class_p, lv_event_t * e);
 static void top_bar_vfo_frequency_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
-static void top_bar_centre_frequency_frequency_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 
 /**********************
  *  STATIC VARIABLES
@@ -110,17 +109,17 @@ static void top_bar_constructor(const lv_obj_class_t * class_p, lv_obj_t * obj)
         lv_obj_set_flex_grow(signal_strength, 1);
         widget->signal_strength = signal_strength;
 
-        lv_obj_t * vfo = frequency_display_create(row_0, lv_subject_get_int(subject_frequency));
+        lv_obj_t * vfo = frequency_display_create(row_0, lv_subject_get_int(subject_frequency), true);
         lv_obj_set_name(vfo, "vfo");
+        lv_obj_set_flex_grow(vfo, 1);
         frequency_display_set_size(vfo, FREQUENCY_DISPLAY_SIZE_LARGE);
         lv_subject_add_observer_obj(subject_frequency, top_bar_vfo_frequency_binding_cb, vfo, NULL);
         widget->vfo = vfo;
+        lv_obj_add_style(vfo, &style_frequency_opaque, 0);
 
-        lv_obj_t * centre_frequency = frequency_display_create(row_0, lv_subject_get_int(subject_centre_frequency));
-        lv_obj_set_name(centre_frequency, "centre_frequency");
-        frequency_display_set_size(centre_frequency, FREQUENCY_DISPLAY_SIZE_MEDIUM);
-        lv_subject_add_observer_obj(subject_centre_frequency, top_bar_centre_frequency_frequency_binding_cb, centre_frequency, NULL);
-        widget->centre_frequency = centre_frequency;
+        lv_obj_t * container_0 = container_create(row_0, 8, 0, LV_FLEX_FLOW_COLUMN, 0);
+        lv_obj_set_width(container_0, 100);
+        widget->container_0 = container_0;
 
         the_root = obj;
     }
@@ -155,11 +154,4 @@ static void top_bar_vfo_frequency_binding_cb(lv_observer_t * observer, lv_subjec
     LV_UNUSED(subject);
     lv_obj_t * obj = lv_observer_get_target_obj(observer);
     frequency_display_set_frequency(obj, lv_subject_get_int(subject_frequency));
-}
-
-static void top_bar_centre_frequency_frequency_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
-{
-    LV_UNUSED(subject);
-    lv_obj_t * obj = lv_observer_get_target_obj(observer);
-    frequency_display_set_frequency(obj, lv_subject_get_int(subject_centre_frequency));
 }

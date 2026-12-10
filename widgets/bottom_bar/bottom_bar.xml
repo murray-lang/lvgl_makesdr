@@ -93,6 +93,11 @@
 				x="#menu_volume_x"
 			>
 				<style name="style_button" />
+				<set_subject_event
+					trigger="clicked"
+					subject="active_menu_id"
+					value="{menu_volume_id}"
+				/>
 			</button>
 		</lv_obj>
 	</view>

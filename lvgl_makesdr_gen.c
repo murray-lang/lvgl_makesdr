@@ -206,6 +206,8 @@ lv_style_t style_text_accent;
 lv_style_t style_text_muted;
 lv_style_t style_scrollbar;
 lv_style_t menu_columns;
+lv_style_t style_frequency_opaque;
+lv_style_t style_frequency_transparent;
 
 /*----------------
  * Subjects
@@ -216,6 +218,7 @@ lv_subject_t * menu_settings_id;
 lv_subject_t * menu_band_id;
 lv_subject_t * menu_agc_id;
 lv_subject_t * menu_mode_id;
+lv_subject_t * menu_volume_id;
 lv_subject_t * subject_auto_close_menus;
 lv_subject_t * subject_band;
 lv_subject_t * subject_mode;
@@ -224,6 +227,8 @@ lv_subject_t * subject_rssi;
 lv_subject_t * subject_centre_frequency;
 lv_subject_t * subject_frequency;
 lv_subject_t * panadapter_clicked_index;
+lv_subject_t * subject_volume;
+lv_subject_t * subject_rx_iq_drive;
 lv_subject_t * subject_theme_dark;
 lv_subject_t * subject_brightness;
 lv_subject_t * subject_show_keyboard;
@@ -543,6 +548,8 @@ void lvgl_makesdr_init_gen(const char * asset_path)
         lv_style_init(&style_text_muted);
         lv_style_init(&style_scrollbar);
         lv_style_init(&menu_columns);
+        lv_style_init(&style_frequency_opaque);
+        lv_style_init(&style_frequency_transparent);
 
         lv_style_set_bg_color(&style_screen_light, COLOR_LIGHT_BG);
         lv_style_set_bg_opa(&style_screen_light, (255 * 100 / 100));
@@ -575,6 +582,11 @@ void lvgl_makesdr_init_gen(const char * asset_path)
         lv_style_set_bg_color(&style_scrollbar, COLOR_TRACK);
         lv_style_set_bg_opa(&style_scrollbar, (255 * 80 / 100));
         lv_style_set_pad_all(&style_scrollbar, SPACE_SM);
+        lv_style_set_bg_opa(&style_frequency_opaque, (255 * 100 / 100));
+        lv_style_set_bg_color(&style_frequency_opaque, lv_color_hex(0x000000));
+        lv_style_set_text_color(&style_frequency_opaque, lv_color_hex(0x0384bc));
+        lv_style_set_bg_opa(&style_frequency_transparent, (255 * 0 / 100));
+        lv_style_set_text_color(&style_frequency_transparent, lv_color_hex(0x0384bc));
 
         style_inited = true;
     }
@@ -592,6 +604,8 @@ void lvgl_makesdr_init_gen(const char * asset_path)
     lv_subject_set_int(menu_agc_id, 2);
     menu_mode_id = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_int(menu_mode_id, 3);
+    menu_volume_id = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_int(menu_volume_id, 4);
     subject_auto_close_menus = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_min_value_int(subject_auto_close_menus, 0);
     lv_subject_set_max_value_int(subject_auto_close_menus, 1);
@@ -607,7 +621,7 @@ void lvgl_makesdr_init_gen(const char * asset_path)
     lv_subject_set_string_buffer_static(subject_mode, subject_mode_buf, subject_mode_prev_buf, UI_SUBJECT_STRING_LENGTH);
     lv_subject_set_string(subject_mode, "Mode");
     subject_agc_speed = lv_subject_create(LV_SUBJECT_TYPE_INT);
-    lv_subject_set_int(subject_agc_speed, 2);
+    lv_subject_set_int(subject_agc_speed, 3);
     subject_rssi = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_int(subject_rssi, -120);
     subject_centre_frequency = lv_subject_create(LV_SUBJECT_TYPE_INT);
@@ -616,6 +630,10 @@ void lvgl_makesdr_init_gen(const char * asset_path)
     lv_subject_set_int(subject_frequency, 0);
     panadapter_clicked_index = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_int(panadapter_clicked_index, -1);
+    subject_volume = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_int(subject_volume, 50);
+    subject_rx_iq_drive = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_int(subject_rx_iq_drive, 50);
     subject_theme_dark = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_min_value_int(subject_theme_dark, 0);
     lv_subject_set_max_value_int(subject_theme_dark, 1);
@@ -684,6 +702,7 @@ void lvgl_makesdr_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "menu_band_id", menu_band_id);
     lv_xml_register_subject(NULL, "menu_agc_id", menu_agc_id);
     lv_xml_register_subject(NULL, "menu_mode_id", menu_mode_id);
+    lv_xml_register_subject(NULL, "menu_volume_id", menu_volume_id);
     lv_xml_register_subject(NULL, "subject_auto_close_menus", subject_auto_close_menus);
     lv_xml_register_subject(NULL, "subject_band", subject_band);
     lv_xml_register_subject(NULL, "subject_mode", subject_mode);
@@ -692,6 +711,8 @@ void lvgl_makesdr_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "subject_centre_frequency", subject_centre_frequency);
     lv_xml_register_subject(NULL, "subject_frequency", subject_frequency);
     lv_xml_register_subject(NULL, "panadapter_clicked_index", panadapter_clicked_index);
+    lv_xml_register_subject(NULL, "subject_volume", subject_volume);
+    lv_xml_register_subject(NULL, "subject_rx_iq_drive", subject_rx_iq_drive);
     lv_xml_register_subject(NULL, "subject_theme_dark", subject_theme_dark);
     lv_xml_register_subject(NULL, "subject_brightness", subject_brightness);
     lv_xml_register_subject(NULL, "subject_show_keyboard", subject_show_keyboard);

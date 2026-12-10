@@ -26,12 +26,11 @@
 					name="vfo"
 					size="large"
 					frequency="{subject_frequency}"
-				/>
-				<frequency_display
-					name="centre_frequency"
-					size="medium"
-					frequency="{subject_centre_frequency}"
-				/>
+					flex_grow="1"
+				>
+					<style name="style_frequency_opaque" />
+				</frequency_display>
+				<container width="100" />
 			</row>
 		</column>
 	</view>

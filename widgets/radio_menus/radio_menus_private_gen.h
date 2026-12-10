@@ -38,6 +38,7 @@ typedef struct {
     lv_obj_t * band_menu;
     lv_obj_t * mode_menu;
     lv_obj_t * agc_menu;
+    lv_obj_t * levels;
     RADIO_MENUS_USER_DATA
 } radio_menus_t;
 

@@ -47,6 +47,7 @@ static void bottom_bar_set_subject_cb(lv_event_t * e);
 static void bottom_bar_set_subject_cb_2(lv_event_t * e);
 static void bottom_bar_mode_button_text_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 static void bottom_bar_set_subject_cb_3(lv_event_t * e);
+static void bottom_bar_set_subject_cb_4(lv_event_t * e);
 
 /**********************
  *  STATIC VARIABLES
@@ -166,6 +167,7 @@ static void bottom_bar_constructor(const lv_obj_class_t * class_p, lv_obj_t * ob
         lv_obj_set_x(volume_button, MENU_VOLUME_X);
         widget->volume_button = volume_button;
         lv_obj_add_style(volume_button, &style_button, 0);
+        lv_obj_add_event_cb(volume_button, bottom_bar_set_subject_cb_4, LV_EVENT_CLICKED, NULL);
 
         the_root = obj;
     }
@@ -225,4 +227,10 @@ static void bottom_bar_set_subject_cb_3(lv_event_t * e)
 {
     LV_UNUSED(e);
     lv_subject_set_int(active_menu_id, lv_subject_get_int(menu_mode_id));
+}
+
+static void bottom_bar_set_subject_cb_4(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    lv_subject_set_int(active_menu_id, lv_subject_get_int(menu_volume_id));
 }

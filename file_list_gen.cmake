@@ -20,6 +20,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/layout/panel/panel_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/layout/row/row_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/led_rect/led_rect_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/levels/levels_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/list/list_item/list_item_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/list/list_section/list_section_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/list/list_separator/list_separator_gen.c

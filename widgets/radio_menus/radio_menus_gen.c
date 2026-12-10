@@ -47,6 +47,7 @@ static void radio_menus_set_subject_cb(lv_event_t * e);
 static void radio_menus_band_menu_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 static void radio_menus_mode_menu_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 static void radio_menus_agc_menu_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
+static void radio_menus_levels_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject);
 
 /**********************
  *  STATIC VARIABLES
@@ -143,6 +144,14 @@ static void radio_menus_constructor(const lv_obj_class_t * class_p, lv_obj_t * o
         lv_subject_add_observer_obj(menu_agc_id, radio_menus_agc_menu_hidden_binding_cb, agc_menu, NULL);
         widget->agc_menu = agc_menu;
 
+        lv_obj_t * levels = levels_create(obj);
+        lv_obj_set_name(levels, "levels");
+        lv_obj_set_width(levels, lv_pct(60));
+        lv_obj_set_align(levels, LV_ALIGN_BOTTOM_RIGHT);
+        lv_subject_add_observer_obj(active_menu_id, radio_menus_levels_hidden_binding_cb, levels, NULL);
+        lv_subject_add_observer_obj(menu_volume_id, radio_menus_levels_hidden_binding_cb, levels, NULL);
+        widget->levels = levels;
+
         the_root = obj;
     }
     #endif
@@ -203,4 +212,11 @@ static void radio_menus_agc_menu_hidden_binding_cb(lv_observer_t * observer, lv_
     LV_UNUSED(subject);
     lv_obj_t * obj = lv_observer_get_target_obj(observer);
     lv_obj_set_hidden(obj, lv_subject_get_int(active_menu_id) != lv_subject_get_int(menu_agc_id));
+}
+
+static void radio_menus_levels_hidden_binding_cb(lv_observer_t * observer, lv_subject_t * subject)
+{
+    LV_UNUSED(subject);
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    lv_obj_set_hidden(obj, lv_subject_get_int(active_menu_id) != lv_subject_get_int(menu_volume_id));
 }

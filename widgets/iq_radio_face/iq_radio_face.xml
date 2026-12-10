@@ -39,6 +39,18 @@
 				style_grid_cell_y_align="stretch"
 				style_grid_cell_row_pos="1"
 			/>
+			<frequency_display
+				name="centre_frequency"
+				size="small"
+				show_hz="false"
+				frequency="{subject_centre_frequency}"
+				style_grid_cell_column_pos="0"
+				style_grid_cell_row_pos="1"
+				style_grid_cell_x_align="center"
+				style_text_color="0xff8700"
+			>
+				<style name="style_frequency_transparent" />
+			</frequency_display>
 		</lv_obj>
 	</view>
 </widget>

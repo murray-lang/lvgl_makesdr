@@ -48,12 +48,18 @@
 			align="bottom_left"
 			hidden="{active_menu_id != menu_mode_id}"
 		/>
-        <agc_menu
-            name="agc_menu"
-            x="#menu_agc_x"
-            width="110"
-            align="bottom_left"
-            hidden="{active_menu_id != menu_agc_id}"
-        />
+		<agc_menu
+			name="agc_menu"
+			x="#menu_agc_x"
+			width="110"
+			align="bottom_left"
+			hidden="{active_menu_id != menu_agc_id}"
+		/>
+		<levels
+			name="levels"
+			width="60%"
+			align="bottom_right"
+			hidden="{active_menu_id != menu_volume_id}"
+		/>
 	</view>
 </widget>

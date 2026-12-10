@@ -42,7 +42,7 @@ typedef enum {
  * GLOBAL PROTOTYPES
  **********************/
 
-lv_obj_t * frequency_display_create(lv_obj_t * parent, int32_t frequency);
+lv_obj_t * frequency_display_create(lv_obj_t * parent, int32_t frequency, bool show_hz);
 /**
  * Set the `size` variant of a frequency_display.
  * @param obj       pointer to a frequency_display, or to any widget inside one

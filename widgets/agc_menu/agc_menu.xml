@@ -29,9 +29,9 @@
 			<set_subject_event
 				trigger="clicked"
 				subject="active_menu_id"
-				value="{subject_auto_close_menus ? -1 : active_menu_id}"
+				value="-1"
 			/>
-			<list_item title="Off" icon="">
+			<list_item title="Off" icon="" event_bubble="true">
 				<bind_state_if_eq
 					subject="subject_agc_speed"
 					state="checked"
@@ -43,7 +43,7 @@
 					value="0"
 				/>
 			</list_item>
-			<list_item title="Slow" icon="">
+			<list_item title="Slow" icon="" event_bubble="true">
 				<bind_state_if_eq
 					subject="subject_agc_speed"
 					state="checked"
@@ -55,7 +55,7 @@
 					value="1"
 				/>
 			</list_item>
-			<list_item title="Medium" icon="">
+			<list_item title="Medium" icon="" event_bubble="true">
 				<bind_state_if_eq
 					subject="subject_agc_speed"
 					state="checked"
@@ -67,7 +67,7 @@
 					value="2"
 				/>
 			</list_item>
-			<list_item title="Fast" icon="">
+			<list_item title="Fast" icon="" event_bubble="true">
 				<bind_state_if_eq
 					subject="subject_agc_speed"
 					state="checked"

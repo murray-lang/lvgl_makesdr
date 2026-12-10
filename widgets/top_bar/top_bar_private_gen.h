@@ -38,7 +38,7 @@ typedef struct {
     lv_obj_t * row_0;
     lv_obj_t * signal_strength;
     lv_obj_t * vfo;
-    lv_obj_t * centre_frequency;
+    lv_obj_t * container_0;
     TOP_BAR_USER_DATA
 } top_bar_t;
 

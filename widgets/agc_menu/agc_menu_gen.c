@@ -108,21 +108,25 @@ static void agc_menu_constructor(const lv_obj_class_t * class_p, lv_obj_t * obj)
         lv_obj_set_style_enabled(agc_list, &style_screen_dark, 0, true);
         lv_obj_add_event_cb(agc_list, agc_menu_set_subject_cb, LV_EVENT_CLICKED, NULL);
         lv_obj_t * list_item_0 = list_item_create(agc_list, "Off", "", NULL);
+        lv_obj_set_event_bubble(list_item_0, true);
         widget->list_item_0 = list_item_0;
         lv_obj_bind_state_if_eq(list_item_0, subject_agc_speed, LV_STATE_CHECKED, 0);
         lv_obj_add_event_cb(list_item_0, agc_menu_set_subject_cb_2, LV_EVENT_CLICKED, NULL);
 
         lv_obj_t * list_item_1 = list_item_create(agc_list, "Slow", "", NULL);
+        lv_obj_set_event_bubble(list_item_1, true);
         widget->list_item_1 = list_item_1;
         lv_obj_bind_state_if_eq(list_item_1, subject_agc_speed, LV_STATE_CHECKED, 1);
         lv_obj_add_event_cb(list_item_1, agc_menu_set_subject_cb_3, LV_EVENT_CLICKED, NULL);
 
         lv_obj_t * list_item_2 = list_item_create(agc_list, "Medium", "", NULL);
+        lv_obj_set_event_bubble(list_item_2, true);
         widget->list_item_2 = list_item_2;
         lv_obj_bind_state_if_eq(list_item_2, subject_agc_speed, LV_STATE_CHECKED, 2);
         lv_obj_add_event_cb(list_item_2, agc_menu_set_subject_cb_4, LV_EVENT_CLICKED, NULL);
 
         lv_obj_t * list_item_3 = list_item_create(agc_list, "Fast", "", NULL);
+        lv_obj_set_event_bubble(list_item_3, true);
         widget->list_item_3 = list_item_3;
         lv_obj_bind_state_if_eq(list_item_3, subject_agc_speed, LV_STATE_CHECKED, 3);
         lv_obj_add_event_cb(list_item_3, agc_menu_set_subject_cb_5, LV_EVENT_CLICKED, NULL);
@@ -158,7 +162,7 @@ static void agc_menu_event(const lv_obj_class_t * class_p, lv_event_t * e)
 static void agc_menu_set_subject_cb(lv_event_t * e)
 {
     LV_UNUSED(e);
-    lv_subject_set_int(active_menu_id, lv_subject_get_int(subject_auto_close_menus) ? -1 : lv_subject_get_int(active_menu_id));
+    lv_subject_set_int(active_menu_id, -1);
 }
 
 static void agc_menu_set_subject_cb_2(lv_event_t * e)

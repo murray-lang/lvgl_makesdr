@@ -11,6 +11,7 @@
 			default="0"
 			bindable="true"
 		/>
+		<prop name="show_hz" type="bool" help="Show Hz." default="true" />
 		<variants>
 			<variant
 				name="size"
@@ -34,9 +35,7 @@
 			flex_main_place="start"
 			flex_cross_place="end"
 			pad_column="2"
-			bg_opa="100%"
-			bg_color="0x000000"
-			text_color="0x0dacf1"
+			
 		/>
 		<style name="left_text" text_align="left" />
 		<style name="right_text" text_align="right" />
@@ -87,6 +86,7 @@
 			<!-- The palaver with the text attribute below is to format Hz with 3 fixed digits -->
 			<lv_label
 				name="hz"
+				hidden="{!show_hz}"
 				text="{((frequency % 1000) / 100) . ((frequency % 100) / 10) . (frequency % 10)}"
 			>
 				<style name="medium_text" enabled="{size==large}" />

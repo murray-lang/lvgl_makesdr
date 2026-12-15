@@ -11,7 +11,6 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/controls/switch/switch_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/controls/text_box/text_box_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/controls/text_input/text_input_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/frequency_display/frequency_display_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/images/image/image_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/images/monoicon/monoicon_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/layout/base_box/base_box_gen.c
@@ -24,7 +23,14 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/components/list/list_section/list_section_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/list/list_separator/list_separator_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/list/list/list_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/components/signal_strength/signal_strength_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/radio/agc_menu/agc_menu_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/radio/bottom_bar/bottom_bar_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/radio/frequency_display/frequency_display_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/radio/iq_radio_face/iq_radio_face_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/radio/levels/levels_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/radio/radio_menus/radio_menus_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/radio/signal_strength/signal_strength_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/radio/top_bar/top_bar_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/typography/h1/h1_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/typography/h2/h2_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/typography/h3/h3_gen.c
@@ -85,6 +91,7 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_upload_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_user_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_volume_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/icon_volume_off_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_wifi_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_wifi_high_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/icon_wifi_low_data.c
@@ -94,33 +101,18 @@ list(
   ${CMAKE_CURRENT_LIST_DIR}/screens/radio_screen/radio_screen_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/scale_example/scale_example_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/screens/screen_components_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/agc_menu/agc_menu_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/agc_menu/agc_menu_xml_parser.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/agc_menu/agc_menu.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/band_menu/band_menu_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/band_menu/band_menu_xml_parser.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/band_menu/band_menu.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/bottom_bar/bottom_bar_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/bottom_bar/bottom_bar_xml_parser.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/bottom_bar/bottom_bar.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/iq_radio_face/iq_radio_face_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/iq_radio_face/iq_radio_face_xml_parser.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/iq_radio_face/iq_radio_face.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/mode_menu/mode_menu_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/mode_menu/mode_menu_xml_parser.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/mode_menu/mode_menu.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/panadapter/panadapter_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/panadapter/panadapter_xml_parser.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/panadapter/panadapter.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/radio_menus/radio_menus_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/radio_menus/radio_menus_xml_parser.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/radio_menus/radio_menus.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/spectrum_display/spectrum_display_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/spectrum_display/spectrum_display_xml_parser.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/spectrum_display/spectrum_display.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/top_bar/top_bar_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/top_bar/top_bar_xml_parser.c
-  ${CMAKE_CURRENT_LIST_DIR}/widgets/top_bar/top_bar.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/waterfall/waterfall_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/waterfall/waterfall_xml_parser.c
   ${CMAKE_CURRENT_LIST_DIR}/widgets/waterfall/waterfall.c)

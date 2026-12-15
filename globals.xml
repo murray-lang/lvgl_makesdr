@@ -221,6 +221,7 @@
 		<int name="menu_band_id" value="1" />
 		<int name="menu_agc_id" value="2" />
 		<int name="menu_mode_id" value="3" />
+		<int name="menu_volume_id" value="4" />
 		<int
 			name="subject_auto_close_menus"
 			value="1"
@@ -231,13 +232,17 @@
 
 		<string name="subject_band" value="Band" />
 		<string name="subject_mode" value="Mode" />
-		<int name="subject_agc_speed" value="2" />
+		<int name="subject_agc_speed" value="3" />
 
 		<int name="subject_rssi" value="-120" />
 		<int name="subject_centre_frequency" value="0" />
 		<int name="subject_frequency" value="0" />
 
 		<int name="panadapter_clicked_index" value="-1" />
+
+		<int name="subject_volume" value="50" />
+		<int name="subject_volume_mute" value="0" />
+		<int name="subject_rx_iq_drive" value="50" />
 
 		<int
 			name="subject_theme_dark"
@@ -728,6 +733,17 @@
 			color_format="argb8888"
 		/>
 		<convert
+			src="images/icons/svg/volume-off.svg"
+			dest="images/icons/volume-off.png"
+			width="#icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="icon_volume_off"
+			src_path="images/icons/volume-off.png"
+			color_format="argb8888"
+		/>
+		<convert
 			src="images/icons/svg/wifi.svg"
 			dest="images/icons/wifi.png"
 			width="#icon_size"
@@ -838,5 +854,16 @@
 
 		<!-- -->
 		<style name="menu_columns" />
+		<style
+			name="style_frequency_opaque"
+			bg_opa="100%"
+			bg_color="0x000000"
+			text_color="0x0384bc"
+		/>
+		<style
+			name="style_frequency_transparent"
+			bg_opa="0%"
+			text_color="0x0384bc"
+		/>
 	</styles>
 </globals>

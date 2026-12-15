@@ -34,6 +34,7 @@ extern "C" {
  **********************/
 typedef struct {
     lv_obj_t obj;  /* Base widget to extend */
+    lv_subject_t * frequency;
     lv_obj_t * spectrum_panadapter;
     lv_obj_t * spectrum_waterfall;
     SPECTRUM_DISPLAY_USER_DATA

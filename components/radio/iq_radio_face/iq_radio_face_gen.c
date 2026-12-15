@@ -67,6 +67,7 @@ lv_obj_t * iq_radio_face_create(lv_obj_t * parent)
 
         lv_obj_t * spectrum_display = spectrum_display_create(container_1);
         lv_obj_set_name(spectrum_display, "spectrum_display");
+        spectrum_display_frequency(spectrum_display, subject_frequency);
         lv_obj_set_style_grid_cell_x_align(spectrum_display, LV_GRID_ALIGN_STRETCH, 0);
         lv_obj_set_style_grid_cell_column_pos(spectrum_display, 0, 0);
         lv_obj_set_style_grid_cell_y_align(spectrum_display, LV_GRID_ALIGN_STRETCH, 0);

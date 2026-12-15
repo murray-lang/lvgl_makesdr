@@ -39,6 +39,8 @@ typedef struct {
     lv_obj_t * panadapter_chart;
     void * lv_chart_axis_0;
     lv_chart_series_t * lv_chart_series_0;
+    lv_chart_cursor_t * lv_chart_cursor_0;
+    lv_obj_t * passband_overlay;
     PANADAPTER_USER_DATA
 } panadapter_t;
 

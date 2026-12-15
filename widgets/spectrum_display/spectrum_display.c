@@ -31,6 +31,7 @@ static void zero_horizontal_insets(lv_obj_t * obj);
 static void apply_cursor(spectrum_display_state_t * state);
 static void on_panadapter_value_changed(lv_event_t * e);
 static void on_waterfall_value_changed(lv_event_t * e);
+static void on_frequency_changed(lv_observer_t * observer, lv_subject_t * subject);
 
 /**********************
  *  STATIC VARIABLES
@@ -109,6 +110,39 @@ void spectrum_display_clear_cursor(lv_obj_t * spectrum_display)
     apply_cursor(state);
 }
 
+void spectrum_display_set_passband(lv_obj_t * spectrum_display, int32_t lo_cut_hz, int32_t hi_cut_hz)
+{
+    spectrum_display_state_t * state = get_state(spectrum_display);
+    if(state == NULL) return;
+    state->has_passband = true;
+    state->lo_cut_hz = lo_cut_hz;
+    state->hi_cut_hz = hi_cut_hz;
+    apply_cursor(state);
+}
+
+void spectrum_display_clear_passband(lv_obj_t * spectrum_display)
+{
+    spectrum_display_state_t * state = get_state(spectrum_display);
+    if(state == NULL) return;
+    state->has_passband = false;
+    apply_cursor(state);
+}
+
+void spectrum_display_frequency(lv_obj_t * spectrum_display, lv_subject_t * frequency)
+{
+    if(get_state(spectrum_display) == NULL) return;
+    spectrum_display_t * widget = (spectrum_display_t *)spectrum_display;
+    if(widget->frequency == frequency) return;
+
+    if(widget->frequency != NULL) lv_obj_remove_from_subject(spectrum_display, widget->frequency);
+    widget->frequency = frequency;
+
+    /* Notifies straight away, so the cursor picks up the current value.
+     * The observer goes with the widget when it is deleted. */
+    if(frequency != NULL) lv_subject_add_observer_obj(frequency, on_frequency_changed, spectrum_display, NULL);
+    else spectrum_display_clear_cursor(spectrum_display);
+}
+
 int64_t spectrum_display_get_clicked_frequency(const lv_obj_t * spectrum_display)
 {
     spectrum_display_state_t * state = get_state(spectrum_display);
@@ -150,18 +184,39 @@ static void zero_horizontal_insets(lv_obj_t * obj)
     lv_obj_set_style_border_width(obj, 0, LV_PART_MAIN);
 }
 
-/* Bin index of a frequency: bin count/2 is the centre frequency */
+/* Bin of a frequency: bin count/2 is the centre frequency. Limited to
+ * -1..count, which is enough to say "off the left/right edge". */
+static long frequency_to_bin(const spectrum_display_state_t * state, int64_t frequency_hz)
+{
+    double hz_per_bin = (double)state->span_hz / (double)state->count;
+    long bin = lround((double)(frequency_hz - state->centre_hz) / hz_per_bin) + (long)(state->count / 2);
+    if(bin < -1) bin = -1;
+    if(bin > (long)state->count) bin = (long)state->count;
+    return bin;
+}
+
+/* The cursor and the passband around it */
 static void apply_cursor(spectrum_display_state_t * state)
 {
     if(state->panadapter == NULL) return;
 
+    bool known = state->has_cursor && state->count > 0 && state->span_hz > 0;
+
     int32_t index = -1;
-    if(state->has_cursor && state->count > 0 && state->span_hz > 0) {
-        double hz_per_bin = (double)state->span_hz / (double)state->count;
-        long bin = lround((double)(state->cursor_hz - state->centre_hz) / hz_per_bin) + (long)(state->count / 2);
+    if(known) {
+        long bin = frequency_to_bin(state, state->cursor_hz);
         if(bin >= 0 && bin < (long)state->count) index = (int32_t)bin;
     }
     panadapter_set_cursor(state->panadapter, index);
+
+    if(known && state->has_passband) {
+        panadapter_set_passband(state->panadapter,
+                                (int32_t)frequency_to_bin(state, state->cursor_hz + state->lo_cut_hz),
+                                (int32_t)frequency_to_bin(state, state->cursor_hz + state->hi_cut_hz));
+    }
+    else {
+        panadapter_clear_passband(state->panadapter);
+    }
 }
 
 static void on_panadapter_value_changed(lv_event_t * e)
@@ -176,6 +231,15 @@ static void on_panadapter_value_changed(lv_event_t * e)
     double hz_per_bin = (double)state->span_hz / (double)state->count;
     state->clicked_hz = state->centre_hz + (int64_t)llround((double)(index - (int32_t)(state->count / 2)) * hz_per_bin);
     lv_obj_send_event(obj, LV_EVENT_VALUE_CHANGED, NULL);
+}
+
+/* Follows the bound frequency subject; 0 means no frequency yet */
+static void on_frequency_changed(lv_observer_t * observer, lv_subject_t * subject)
+{
+    lv_obj_t * obj = lv_observer_get_target_obj(observer);
+    int32_t hz = lv_subject_get_int(subject);
+    if(hz > 0) spectrum_display_set_cursor(obj, hz);
+    else spectrum_display_clear_cursor(obj);
 }
 
 static void on_waterfall_value_changed(lv_event_t * e)

@@ -40,6 +40,9 @@ typedef struct {
     uint32_t span_hz;
     bool has_cursor;
     int64_t cursor_hz;
+    bool has_passband;
+    int32_t lo_cut_hz;          /* relative to cursor_hz */
+    int32_t hi_cut_hz;
     int64_t clicked_hz;
 } spectrum_display_state_t;
 
@@ -57,11 +60,23 @@ typedef struct {
 void spectrum_display_set_spectrum(lv_obj_t * spectrum_display, const uint8_t * bins, uint32_t count,
                                    int64_t centre_hz, uint32_t span_hz);
 
-/** Show the cursor at a frequency; hidden while it is outside the span */
+/** Show the cursor at a frequency; hidden while it is outside the span.
+ *  A subject bound to the `frequency` prop also drives this. */
 void spectrum_display_set_cursor(lv_obj_t * spectrum_display, int64_t frequency_hz);
 
 /** Hide the cursor */
 void spectrum_display_clear_cursor(lv_obj_t * spectrum_display);
+
+/**
+ * Shade the demodulator passband on the panadapter. It moves with the cursor
+ * and is hidden with it.
+ * @param lo_cut_hz   lower edge, relative to the cursor frequency (e.g. -2700 for LSB)
+ * @param hi_cut_hz   upper edge, relative to the cursor frequency
+ */
+void spectrum_display_set_passband(lv_obj_t * spectrum_display, int32_t lo_cut_hz, int32_t hi_cut_hz);
+
+/** Hide the passband shading */
+void spectrum_display_clear_passband(lv_obj_t * spectrum_display);
 
 /** Frequency under the last click on either part, or 0 */
 int64_t spectrum_display_get_clicked_frequency(const lv_obj_t * spectrum_display);

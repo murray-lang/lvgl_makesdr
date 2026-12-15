@@ -52,7 +52,20 @@ void * spectrum_display_xml_create(lv_xml_parser_state_t * state, const char ** 
 
 void spectrum_display_xml_apply(lv_xml_parser_state_t * state, const char ** attrs)
 {
+    void * item = lv_xml_state_get_item(state);
+
     lv_xml_obj_apply(state, attrs);
+
+    for(int i = 0; attrs[i]; i += 2) {
+        const char * name = attrs[i];
+        const char * value = attrs[i + 1];
+
+        if(lv_streq("frequency", name)) {
+            /* lv_xml_get_subject() logs a miss */
+            lv_subject_t * subject = lv_xml_get_subject(&state->scope, value);
+            if(subject != NULL) spectrum_display_frequency(item, subject);
+        }
+    }
 }
 
 void spectrum_display_register(void)

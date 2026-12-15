@@ -80,14 +80,23 @@ static void panadapter_constructor(const lv_obj_class_t * class_p, lv_obj_t * ob
 
     panadapter_t * widget = (panadapter_t *)obj;
     static lv_style_t style_base;
+    static lv_style_t style_passband;
     static bool style_inited = false;
 
     if (!style_inited) {
         /*Init all styles*/
         lv_style_init(&style_base);
+        lv_style_init(&style_passband);
 
         lv_style_set_bg_opa(&style_base, (255 * 100 / 100));
         lv_style_set_bg_color(&style_base, lv_color_hex(0x6080e0));
+        lv_style_set_bg_opa(&style_passband, (255 * 25 / 100));
+        lv_style_set_bg_color(&style_passband, lv_color_hex(0xffffff));
+        lv_style_set_border_width(&style_passband, 0);
+        lv_style_set_radius(&style_passband, 0);
+        lv_style_set_pad_all(&style_passband, 0);
+        lv_style_set_shadow_width(&style_passband, 0);
+        lv_style_set_outline_width(&style_passband, 0);
 
         style_inited = true;
     }
@@ -115,6 +124,21 @@ static void panadapter_constructor(const lv_obj_class_t * class_p, lv_obj_t * ob
         widget->lv_chart_series_0 = lv_chart_series_0;
         static const int32_t panadapter_chart_values_0[] = {};
         lv_chart_set_series_values(panadapter_chart, lv_chart_series_0, panadapter_chart_values_0, 0);
+        lv_chart_cursor_t * lv_chart_cursor_0 = lv_chart_add_cursor(panadapter_chart, lv_color_hex(0xf44336), LV_DIR_VER);
+        widget->lv_chart_cursor_0 = lv_chart_cursor_0;
+        lv_obj_t * passband_overlay = lv_obj_create(panadapter_chart);
+        lv_obj_set_name(passband_overlay, "passband_overlay");
+        lv_obj_set_x(passband_overlay, 0);
+        lv_obj_set_y(passband_overlay, 0);
+        lv_obj_set_width(passband_overlay, 0);
+        lv_obj_set_height(passband_overlay, lv_pct(100));
+        lv_obj_set_clickable(passband_overlay, false);
+        lv_obj_set_scrollable(passband_overlay, false);
+        lv_obj_set_floating(passband_overlay, true);
+        lv_obj_set_hidden(passband_overlay, true);
+        widget->passband_overlay = passband_overlay;
+        lv_obj_add_style(passband_overlay, &style_passband, 0);
+
         lv_obj_add_event_cb(panadapter_chart, on_panadapter_clicked, LV_EVENT_VALUE_CHANGED, NULL);
 
         the_root = obj;

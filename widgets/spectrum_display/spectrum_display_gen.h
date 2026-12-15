@@ -44,6 +44,12 @@ extern "C" {
  * @return pointer to the created spectrum_display
  */
 lv_obj_t * spectrum_display_create(lv_obj_t * parent);
+/**
+ * spectrum_display frequency
+ * @param spectrum_display   pointer to a spectrum_display
+ * @param frequency  frequency
+ */
+void spectrum_display_frequency(lv_obj_t * spectrum_display, lv_subject_t * frequency);
 
 /**********************
  *      MACROS

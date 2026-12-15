@@ -4,8 +4,9 @@
 	</previews>
 
 	<api>
-		<!-- Driven from C; see spectrum_display.h for the API
-		     (spectrum_display_set_spectrum, spectrum_display_set_cursor, ...) -->
+		<!-- The cursor follows this frequency (Hz, 0 hides it). The rest is
+		     driven from C; see spectrum_display.h -->
+		<prop name="frequency" type="subject" />
 	</api>
 
 	<!-- A panadapter over a waterfall, the same width so that a frequency is

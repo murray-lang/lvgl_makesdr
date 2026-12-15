@@ -241,6 +241,7 @@
 		<int name="panadapter_clicked_index" value="-1" />
 
 		<int name="subject_volume" value="50" />
+		<int name="subject_volume_mute" value="0" />
 		<int name="subject_rx_iq_drive" value="50" />
 
 		<int
@@ -729,6 +730,17 @@
 		<data
 			name="icon_volume"
 			src_path="images/icons/volume.png"
+			color_format="argb8888"
+		/>
+		<convert
+			src="images/icons/svg/volume-off.svg"
+			dest="images/icons/volume-off.png"
+			width="#icon_size"
+			color_format="argb8888"
+		/>
+		<data
+			name="icon_volume_off"
+			src_path="images/icons/volume-off.png"
 			color_format="argb8888"
 		/>
 		<convert

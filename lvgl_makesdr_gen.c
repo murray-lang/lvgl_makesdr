@@ -9,15 +9,10 @@
 #include "lvgl_makesdr.h"
 
 #if defined(LV_USE_XML) && LV_USE_XML
-#include "widgets/agc_menu/agc_menu_private_gen.h"
 #include "widgets/band_menu/band_menu_private_gen.h"
-#include "widgets/bottom_bar/bottom_bar_private_gen.h"
-#include "widgets/iq_radio_face/iq_radio_face_private_gen.h"
 #include "widgets/mode_menu/mode_menu_private_gen.h"
 #include "widgets/panadapter/panadapter_private_gen.h"
-#include "widgets/radio_menus/radio_menus_private_gen.h"
 #include "widgets/spectrum_display/spectrum_display_private_gen.h"
-#include "widgets/top_bar/top_bar_private_gen.h"
 #include "widgets/waterfall/waterfall_private_gen.h"
 #endif /* LV_USE_XML */
 
@@ -185,6 +180,8 @@ const void * icon_user = NULL;
 extern const void * icon_user_data;
 const void * icon_volume = NULL;
 extern const void * icon_volume_data;
+const void * icon_volume_off = NULL;
+extern const void * icon_volume_off_data;
 const void * icon_wifi = NULL;
 extern const void * icon_wifi_data;
 const void * icon_wifi_high = NULL;
@@ -228,6 +225,7 @@ lv_subject_t * subject_centre_frequency;
 lv_subject_t * subject_frequency;
 lv_subject_t * panadapter_clicked_index;
 lv_subject_t * subject_volume;
+lv_subject_t * subject_volume_mute;
 lv_subject_t * subject_rx_iq_drive;
 lv_subject_t * subject_theme_dark;
 lv_subject_t * subject_brightness;
@@ -513,6 +511,10 @@ void lvgl_makesdr_init_gen(const char * asset_path)
         if (!icon_volume) {
             icon_volume = &icon_volume_data;
         }
+        /* icon_volume_off */
+        if (!icon_volume_off) {
+            icon_volume_off = &icon_volume_off_data;
+        }
         /* icon_wifi */
         if (!icon_wifi) {
             icon_wifi = &icon_wifi_data;
@@ -632,6 +634,8 @@ void lvgl_makesdr_init_gen(const char * asset_path)
     lv_subject_set_int(panadapter_clicked_index, -1);
     subject_volume = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_int(subject_volume, 50);
+    subject_volume_mute = lv_subject_create(LV_SUBJECT_TYPE_INT);
+    lv_subject_set_int(subject_volume_mute, 0);
     subject_rx_iq_drive = lv_subject_create(LV_SUBJECT_TYPE_INT);
     lv_subject_set_int(subject_rx_iq_drive, 50);
     subject_theme_dark = lv_subject_create(LV_SUBJECT_TYPE_INT);
@@ -656,15 +660,10 @@ void lvgl_makesdr_init_gen(const char * asset_path)
 
 #if defined(LV_USE_XML) && LV_USE_XML
     /* Register widgets */
-    agc_menu_register();
     band_menu_register();
-    bottom_bar_register();
-    iq_radio_face_register();
     mode_menu_register();
     panadapter_register();
-    radio_menus_register();
     spectrum_display_register();
-    top_bar_register();
     waterfall_register();
 
     /* Check all fonts / default if needed. This prevents fonts that are used in one target but
@@ -712,6 +711,7 @@ void lvgl_makesdr_init_gen(const char * asset_path)
     lv_xml_register_subject(NULL, "subject_frequency", subject_frequency);
     lv_xml_register_subject(NULL, "panadapter_clicked_index", panadapter_clicked_index);
     lv_xml_register_subject(NULL, "subject_volume", subject_volume);
+    lv_xml_register_subject(NULL, "subject_volume_mute", subject_volume_mute);
     lv_xml_register_subject(NULL, "subject_rx_iq_drive", subject_rx_iq_drive);
     lv_xml_register_subject(NULL, "subject_theme_dark", subject_theme_dark);
     lv_xml_register_subject(NULL, "subject_brightness", subject_brightness);
@@ -769,6 +769,7 @@ void lvgl_makesdr_init_gen(const char * asset_path)
     lv_xml_register_image(NULL, "icon_upload", icon_upload);
     lv_xml_register_image(NULL, "icon_user", icon_user);
     lv_xml_register_image(NULL, "icon_volume", icon_volume);
+    lv_xml_register_image(NULL, "icon_volume_off", icon_volume_off);
     lv_xml_register_image(NULL, "icon_wifi", icon_wifi);
     lv_xml_register_image(NULL, "icon_wifi_high", icon_wifi_high);
     lv_xml_register_image(NULL, "icon_wifi_low", icon_wifi_low);

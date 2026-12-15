@@ -262,6 +262,7 @@ extern const void * icon_unlock;
 extern const void * icon_upload;
 extern const void * icon_user;
 extern const void * icon_volume;
+extern const void * icon_volume_off;
 extern const void * icon_wifi;
 extern const void * icon_wifi_high;
 extern const void * icon_wifi_low;
@@ -286,6 +287,7 @@ extern lv_subject_t * subject_centre_frequency;
 extern lv_subject_t * subject_frequency;
 extern lv_subject_t * panadapter_clicked_index;
 extern lv_subject_t * subject_volume;
+extern lv_subject_t * subject_volume_mute;
 extern lv_subject_t * subject_rx_iq_drive;
 extern lv_subject_t * subject_theme_dark;
 extern lv_subject_t * subject_brightness;
@@ -330,7 +332,6 @@ void lvgl_makesdr_init_gen(const char * asset_path);
 #include "components/controls/switch/switch_gen.h"
 #include "components/controls/text_box/text_box_gen.h"
 #include "components/controls/text_input/text_input_gen.h"
-#include "components/frequency_display/frequency_display_gen.h"
 #include "components/images/image/image_gen.h"
 #include "components/images/monoicon/monoicon_gen.h"
 #include "components/layout/base_box/base_box_gen.h"
@@ -339,12 +340,18 @@ void lvgl_makesdr_init_gen(const char * asset_path);
 #include "components/layout/panel/panel_gen.h"
 #include "components/layout/row/row_gen.h"
 #include "components/led_rect/led_rect_gen.h"
-#include "components/levels/levels_gen.h"
 #include "components/list/list_item/list_item_gen.h"
 #include "components/list/list_section/list_section_gen.h"
 #include "components/list/list_separator/list_separator_gen.h"
 #include "components/list/list/list_gen.h"
-#include "components/signal_strength/signal_strength_gen.h"
+#include "components/radio/agc_menu/agc_menu_gen.h"
+#include "components/radio/bottom_bar/bottom_bar_gen.h"
+#include "components/radio/frequency_display/frequency_display_gen.h"
+#include "components/radio/iq_radio_face/iq_radio_face_gen.h"
+#include "components/radio/levels/levels_gen.h"
+#include "components/radio/radio_menus/radio_menus_gen.h"
+#include "components/radio/signal_strength/signal_strength_gen.h"
+#include "components/radio/top_bar/top_bar_gen.h"
 #include "components/typography/h1/h1_gen.h"
 #include "components/typography/h2/h2_gen.h"
 #include "components/typography/h3/h3_gen.h"
@@ -354,15 +361,10 @@ void lvgl_makesdr_init_gen(const char * asset_path);
 #include "screens/radio_screen/radio_screen_gen.h"
 #include "screens/scale_example/scale_example_gen.h"
 #include "screens/screen_components_gen.h"
-#include "widgets/agc_menu/agc_menu_gen.h"
 #include "widgets/band_menu/band_menu_gen.h"
-#include "widgets/bottom_bar/bottom_bar_gen.h"
-#include "widgets/iq_radio_face/iq_radio_face_gen.h"
 #include "widgets/mode_menu/mode_menu_gen.h"
 #include "widgets/panadapter/panadapter_gen.h"
-#include "widgets/radio_menus/radio_menus_gen.h"
 #include "widgets/spectrum_display/spectrum_display_gen.h"
-#include "widgets/top_bar/top_bar_gen.h"
 #include "widgets/waterfall/waterfall_gen.h"
 
 #ifdef __cplusplus

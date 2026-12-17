@@ -47,6 +47,8 @@ void * spectrum_display_xml_create(lv_xml_parser_state_t * state, const char ** 
         return NULL;
     }
 
+    lv_xml_state_mark_as_widget(state);
+
     return item;
 }
 

@@ -47,6 +47,8 @@ void * waterfall_xml_create(lv_xml_parser_state_t * state, const char ** attrs)
         return NULL;
     }
 
+    lv_xml_state_mark_as_widget(state);
+
     return item;
 }
 

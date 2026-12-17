@@ -17,6 +17,8 @@ else()
   set(LIB_NAME lib-ui)
 endif()
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 # Include user source files
 include(${CMAKE_CURRENT_LIST_DIR}/user_config.cmake)
 set(LV_EDITOR_USER_SOURCES ${LV_EDITOR_PROJECT_SOURCES})

@@ -721,11 +721,7 @@ void lvgl_makesdr_init_gen(const char * asset_path)
     lv_xml_register_event_cb(NULL, "on_panadapter_clicked", on_panadapter_clicked);
 
     /* Register easing callbacks */
-#endif
 
-    /* Register all the global assets so that they won't be created again when globals.xml is parsed.
-     * While running in the editor skip this step to update the preview when the XML changes */
-#if defined(LV_USE_XML) && LV_USE_XML && !defined(LV_EDITOR_PREVIEW)
     /* Register images */
     lv_xml_register_image(NULL, "icon_arrow_down", icon_arrow_down);
     lv_xml_register_image(NULL, "icon_arrow_left", icon_arrow_left);

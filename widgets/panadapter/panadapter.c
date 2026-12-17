@@ -188,7 +188,7 @@ static void apply_passband(panadapter_t * widget)
 
     /* Hidden unless some of it is on the chart */
     if(!widget->has_passband || count < 2 || hi < 0 || lo > (int32_t)count - 1) {
-        lv_obj_add_flag(overlay, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_set_hidden(overlay, true);
         return;
     }
 
@@ -198,7 +198,7 @@ static void apply_passband(panadapter_t * widget)
 
     lv_obj_set_x(overlay, x1);
     lv_obj_set_width(overlay, LV_MAX(x2 - x1, 1));   /* at least a line when narrower than a pixel */
-    lv_obj_remove_flag(overlay, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_set_hidden(overlay, false);
 }
 
 static void on_chart_size_changed(lv_event_t * e)
